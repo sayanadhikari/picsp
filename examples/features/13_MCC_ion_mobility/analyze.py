@@ -30,8 +30,8 @@ def analyze(d):
     s2 = E * Ef * lam / M
     b.plot(vc, np.where(vc > 0, np.exp(-vc**2 / (2 * s2)) / np.sqrt(np.pi * s2 / 2), 0), "--", color=style.INK,
            label="cold-gas theory (half-Gaussian)")
-    b.set_xlabel("v_x [m/s]")
-    b.set_ylabel("$f(v_x)$")
+    b.set_xlabel(r"$\upsilon_x$ [m/s]")
+    b.set_ylabel(r"$f(\upsilon_x)$")
     b.set_title("velocity distribution along E")
     b.legend()
     fig.tight_layout()

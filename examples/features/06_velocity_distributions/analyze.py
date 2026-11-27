@@ -29,8 +29,8 @@ def analyze(d):
     fk = G(k) / (np.sqrt(np.pi * k * th2) * G(k - 0.5)) * (1 + x * x / (k * th2)) ** (-k)  # 1D marginal
     a.semilogy(x / 1e6, 1e6 * fk, "--", color=style.INK, lw=1)
     a.set_ylim(1e-4, 2e3)
-    a.set_xlabel("v_x [10⁶ m/s]")
-    a.set_ylabel("$f(v_x)$")
+    a.set_xlabel(r"$\upsilon_x$ [10⁶ m/s]")
+    a.set_ylabel(r"$f(\upsilon_x)$")
     a.set_title("Maxwellian vs kappa tails")
     a.legend(loc="upper center", ncol=3, fontsize=8, handlelength=1.2, columnspacing=0.8)
     # (b) bi-Maxwellian, (c) ring: (v_perp, v_par) histograms
@@ -38,8 +38,8 @@ def analyze(d):
         v = V[sid == s]
         vperp = np.hypot(v[:, 0], v[:, 1])
         ax.hist2d(v[:, 2] / 1e6, vperp / 1e6, bins=80, cmap=style.CMAP_HOT, range=[[-3, 3], [0, 2]])
-        ax.set_xlabel(r"$v_\parallel$ [10⁶ m/s]")
-        ax.set_ylabel(r"$v_\perp$ [10⁶ m/s]")
+        ax.set_xlabel(r"$\upsilon_\parallel$ [10⁶ m/s]")
+        ax.set_ylabel(r"$\upsilon_\perp$ [10⁶ m/s]")
         ax.set_title(title)
         ax.grid(False)
     # (d) beam: v_z distribution and moments of all species
@@ -53,8 +53,8 @@ def analyze(d):
         rows.append(f"{names[s]:<13s} T = ({T[0]:.2f}, {T[1]:.2f}, {T[2]:.2f}) eV")
     h, e = np.histogram(V[sid == 4, 2] / 1e6, bins=80, density=True)
     ax.plot(0.5 * (e[1:] + e[:-1]), h, color=style.series_color(2))
-    ax.set_xlabel("v_z [10⁶ m/s]")
-    ax.set_ylabel("$f(v_z)$")
+    ax.set_xlabel(r"$\upsilon_z$ [10⁶ m/s]")
+    ax.set_ylabel(r"$f(\upsilon_z)$")
     ax.set_title("cold beam (1.5×10⁶ m/s, 0.05 eV)")
     print("\n".join(rows))
     fig.tight_layout()
