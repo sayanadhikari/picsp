@@ -1,7 +1,7 @@
 # 3U CubeSat in a flowing, magnetised ionospheric-like O+ plasma.
 #   * spacecraft bus imported from STL (overlapping shells: rails, camera, antenna)
 #     plus deployable solar panels (thin plates) and a boom (CSG union)
-#   * Langmuir probe sphere on the boom, electrically isolated (separate conductor)
+#   * Langmuir probe sphere beyond the boom tip, electrically isolated (separate conductor)
 #   * mesothermal ram flow (Mach ~4) along +x  -> ion wake
 #   * background B along z, motional E = -v x B in the spacecraft frame
 #   * photoemission (sun direction below) and Sternglass secondary emission
@@ -10,9 +10,9 @@ title = "3U CubeSat charging and wake"
 seed = 11
 
 [grid]
-cells = [64, 48, 48]
+cells = [80, 48, 48]
 dx = 0.02
-origin = [-0.60, -0.48, -0.48]
+origin = [-0.90, -0.48, -0.48]
 
 [time]
 dt_wpe = 0.2
@@ -69,17 +69,17 @@ see = { model = "sternglass", delta_max = 1.5, e_max = 300.0, temperature = 2.0 
   shape = "plate"
   size = [0.30, 0.20, 0.004]
   center = [0.0, -0.15, 0.0]
-  [[objects.parts]]                     # boom towards the ram direction
+  [[objects.parts]]                     # 30 cm boom towards the ram direction
   shape = "cylinder"
   radius = 0.004
-  length = 0.20
+  length = 0.30
   axis = [1.0, 0.0, 0.0]
-  center = [-0.27, 0.0, 0.0]
+  center = [-0.32, 0.0, 0.0]
 
-[[objects]]
+[[objects]]                             # 5 cm gap between the boom tip and the probe
 name = "probe"
 shape = "sphere"
-center = [-0.395, 0.0, 0.0]
+center = [-0.545, 0.0, 0.0]
 radius = 0.025
 bias = "floating"
 emit_species = "photoelectron"

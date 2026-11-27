@@ -50,7 +50,7 @@ CASES = {
     "09_langmuir_probe_IV":       dict(grid=(2, 2, 2), time=2, ppc=2, ranks=72, threads=1),
     "10_secondary_emission":      dict(grid=(2, 2, 2), time=2, ppc=4, ranks=72, threads=1),
     "11_photoemission_shadowing": dict(grid=(2, 2, 2), time=2, ppc=2, ranks=72, threads=1, longer=3),
-    "12_spacecraft_STL":          dict(grid=(2, 2, 2), time=2, ppc=2, ranks=72, threads=1),
+    "12_spacecraft_STL":          dict(grid=(2, 2, 2), time=2, ppc=2, ranks=72, threads=1),  # uses input_paper.toml
     "13_MCC_ion_mobility":        dict(grid=(1, 1, 1), time=1, ppc=16, ranks=1, threads=18),
     "14_ionization_avalanche":    dict(grid=(1, 1, 1), time=1, ppc=16, ranks=1, threads=18),
     "15_coulomb_relaxation":      dict(grid=(1, 1, 1), time=1, ppc=4, ranks=1, threads=18),
@@ -128,8 +128,13 @@ def main():
     for n in names:
         c = CASES[n]
         d = os.path.join(HERE, n)
-        with open(os.path.join(d, "input.toml")) as f:
-            text = scale_input(f.read(), c["grid"], c["time"], c["ppc"], c.get("longer", 1))
+        paper = os.path.join(d, "input_paper.toml")
+        if os.path.exists(paper):       # hand-made paper input (example 12: larger domain)
+            with open(paper) as f:
+                text = f.read()
+        else:
+            with open(os.path.join(d, "input.toml")) as f:
+                text = scale_input(f.read(), c["grid"], c["time"], c["ppc"], c.get("longer", 1))
         with open(os.path.join(d, "input_hires.toml"), "w") as f:
             f.write(text)
         if args.dry_run:
