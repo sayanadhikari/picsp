@@ -1,0 +1,95 @@
+PICSP3D 3.0.0  |  3D3V electrostatic PIC  |  MPI + OpenMP
+================================================================
+ PICSP3D  -  3U CubeSat charging and wake
+================================================================
+ grid      : 80 x 48 x 48 cells, dx = (0.02, 0.02, 0.02) m
+ domain    : [-0.9, 0.7] x [-0.48, 0.48] x [-0.48, 0.48] m
+ time      : dt = 5.014e-08 s, 3500 steps (T = 0.0001755 s)
+ reference : w_p = 3.989e+06 rad/s (dt*w_p = 0.200)
+             lambda_D = 0.07434 m (dx/lambda_D = 0.269)
+ B0        : (0, 0, 3e-05) T,  E0 = (0, -0.225, 0) V/m
+ x_lo      : field=dirichlet (0 V)  particles=open
+ x_hi      : field=dirichlet (0 V)  particles=open
+ y_lo      : field=dirichlet (0 V)  particles=open
+ y_hi      : field=dirichlet (0 V)  particles=open
+ z_lo      : field=dirichlet (0 V)  particles=open
+ z_hi      : field=dirichlet (0 V)  particles=open
+ species electron   q=-1 e  m=0.0005486 amu  n=5e+09 m^-3  T=0.5 eV  ppc=8
+            w_c = 5.276e+06 rad/s (dt*w_c = 0.265), r_L = 0.0562 m
+ species O+         q=+1 e  m=16 amu  n=5e+09 m^-3  T=0.1 eV  ppc=8  (subcycled)
+            w_c = 180.9 rad/s (dt*w_c = 0.000), r_L = 4.292 m
+ species photoelectron q=-1 e  m=0.0005486 amu  n=0 m^-3  T=0 eV  ppc=8
+ object spacecraft 4 part(s), floating, photoemission
+ object probe      1 part(s), floating, photoemission
+ solver    : mg-pcg, tol = 1.0e-08, cut-cell = on, shape order = 1
+================================================================
+ MPI ranks: 2 (decomposition 2 x 1 x 1), OpenMP threads/rank: 1
+ mesh ../../geometry/cubesat_3u.stl
+      200 triangles, watertight
+      size 0.382 x 0.1 x 0.106 m, area 0.2449 m^2, volume 0.00355 m^3, edges 0.00588 .. 0.354 m
+      local bbox [-0.177 -0.05 -0.05] .. [0.205 0.05 0.056] m (anchor 'origin')
+ object spacecraft spans [-0.4701 -0.25 -0.1501] .. [0.205 0.25 0.1501] m = 33.8 x 25.0 x 15.0 cells
+ note: object 'spacecraft' has features thinner than 2 cells (0.004 m); thin parts are
+       resolved as one-node-thick conductor sheets in the field solve
+ object probe      spans [-0.57 -0.025 -0.025] .. [-0.52 0.025 0.025] m = 2.5 x 2.5 x 2.5 cells
+ embedded boundary: 768 object nodes, 1061 cut-cell nodes
+ Poisson solver: MG-PCG, 4 multigrid level(s), cut-cell boundaries
+ capacitance matrix [pF]:
+   spacecraft      26.8123    -0.7025
+   probe           -0.7027     2.9832
+ object surface: 37028 panels
+ photoemission: projected sunlit area 0.08036 m^2
+ loaded electron        1470651 macro-particles (weight 5000)
+ loaded O+              1470502 macro-particles (weight 5000)
+---------------------------------------------------------------- running 3500 steps
+ step      100  t=5.0136e-06 s  N=2869671      solver  8 it (2.4e-09)   136.44 ms/step  V(spacecraft)=-1.025  V(probe)=-0.6069
+ step      200  t=1.0027e-05 s  N=2849942      solver  8 it (2.1e-09)   116.40 ms/step  V(spacecraft)=-1.293  V(probe)=-0.8555
+ step      300  t=1.5041e-05 s  N=2839304      solver  8 it (2.4e-09)   108.22 ms/step  V(spacecraft)=-1.431  V(probe)=-1.019
+ step      400  t=2.0055e-05 s  N=2831001      solver  8 it (2.3e-09)   241.70 ms/step  V(spacecraft)=-1.494  V(probe)=-1.113
+ step      500  t=2.5068e-05 s  N=2825604      solver  8 it (1.9e-09)   115.51 ms/step  V(spacecraft)=-1.534  V(probe)=-1.202
+ step      600  t=3.0082e-05 s  N=2818711      solver  8 it (2.1e-09)   107.72 ms/step  V(spacecraft)=-1.55  V(probe)=-1.271
+ step      700  t=3.5096e-05 s  N=2812076      solver  7 it (7.0e-09)   106.85 ms/step  V(spacecraft)=-1.551  V(probe)=-1.329
+ step      800  t=4.0109e-05 s  N=2806687      solver  8 it (1.8e-09)    99.99 ms/step  V(spacecraft)=-1.555  V(probe)=-1.369
+ step      900  t=4.5123e-05 s  N=2801562      solver  8 it (2.1e-09)   112.00 ms/step  V(spacecraft)=-1.55  V(probe)=-1.394
+ step     1000  t=5.0136e-05 s  N=2794816      solver  7 it (9.8e-09)   100.56 ms/step  V(spacecraft)=-1.544  V(probe)=-1.408
+ step     1100  t=5.5150e-05 s  N=2790280      solver  8 it (2.1e-09)   101.97 ms/step  V(spacecraft)=-1.545  V(probe)=-1.445
+ step     1200  t=6.0164e-05 s  N=2785348      solver  8 it (2.2e-09)    99.38 ms/step  V(spacecraft)=-1.539  V(probe)=-1.476
+ step     1300  t=6.5177e-05 s  N=2780314      solver  8 it (2.5e-09)   101.09 ms/step  V(spacecraft)=-1.54  V(probe)=-1.49
+ step     1400  t=7.0191e-05 s  N=2777577      solver  7 it (9.9e-09)   109.40 ms/step  V(spacecraft)=-1.534  V(probe)=-1.499
+ step     1500  t=7.5205e-05 s  N=2773359      solver  8 it (2.3e-09)    96.10 ms/step  V(spacecraft)=-1.536  V(probe)=-1.528
+ step     1600  t=8.0218e-05 s  N=2770286      solver  8 it (2.2e-09)    94.80 ms/step  V(spacecraft)=-1.535  V(probe)=-1.535
+ step     1700  t=8.5232e-05 s  N=2767649      solver  8 it (2.2e-09)   100.41 ms/step  V(spacecraft)=-1.527  V(probe)=-1.539
+ step     1800  t=9.0246e-05 s  N=2764696      solver  8 it (2.2e-09)    99.50 ms/step  V(spacecraft)=-1.526  V(probe)=-1.541
+ step     1900  t=9.5259e-05 s  N=2762582      solver  8 it (2.2e-09)   101.08 ms/step  V(spacecraft)=-1.527  V(probe)=-1.554
+ step     2000  t=1.0027e-04 s  N=2759580      solver  7 it (9.0e-09)    94.76 ms/step  V(spacecraft)=-1.518  V(probe)=-1.557
+ step     2100  t=1.0529e-04 s  N=2756664      solver  8 it (2.2e-09)    99.39 ms/step  V(spacecraft)=-1.524  V(probe)=-1.568
+ step     2200  t=1.1030e-04 s  N=2755172      solver  7 it (5.8e-09)   109.52 ms/step  V(spacecraft)=-1.527  V(probe)=-1.584
+ step     2300  t=1.1531e-04 s  N=2751542      solver  8 it (2.1e-09)   113.88 ms/step  V(spacecraft)=-1.526  V(probe)=-1.584
+ step     2400  t=1.2033e-04 s  N=2748262      solver  8 it (2.2e-09)    95.79 ms/step  V(spacecraft)=-1.527  V(probe)=-1.598
+ step     2500  t=1.2534e-04 s  N=2744175      solver  8 it (1.7e-09)    91.10 ms/step  V(spacecraft)=-1.532  V(probe)=-1.589
+ step     2600  t=1.3035e-04 s  N=2742565      solver  8 it (2.1e-09)    94.98 ms/step  V(spacecraft)=-1.53  V(probe)=-1.581
+ step     2700  t=1.3537e-04 s  N=2739765      solver  8 it (2.0e-09)   101.38 ms/step  V(spacecraft)=-1.531  V(probe)=-1.592
+ step     2800  t=1.4038e-04 s  N=2737709      solver  8 it (2.2e-09)    97.77 ms/step  V(spacecraft)=-1.523  V(probe)=-1.595
+ step     2900  t=1.4540e-04 s  N=2736172      solver  8 it (2.5e-09)   103.58 ms/step  V(spacecraft)=-1.524  V(probe)=-1.611
+ step     3000  t=1.5041e-04 s  N=2733747      solver  8 it (1.9e-09)   104.35 ms/step  V(spacecraft)=-1.526  V(probe)=-1.599
+ step     3100  t=1.5542e-04 s  N=2731848      solver  8 it (2.2e-09)   109.61 ms/step  V(spacecraft)=-1.531  V(probe)=-1.591
+ step     3200  t=1.6044e-04 s  N=2729721      solver  8 it (2.2e-09)   101.91 ms/step  V(spacecraft)=-1.529  V(probe)=-1.584
+ step     3300  t=1.6545e-04 s  N=2727934      solver  8 it (2.0e-09)    95.12 ms/step  V(spacecraft)=-1.532  V(probe)=-1.587
+ step     3400  t=1.7046e-04 s  N=2727203      solver  8 it (2.0e-09)   105.00 ms/step  V(spacecraft)=-1.527  V(probe)=-1.586
+ step     3500  t=1.7548e-04 s  N=2725273      solver  8 it (2.4e-09)   100.27 ms/step  V(spacecraft)=-1.528  V(probe)=-1.594
+----------------------------------------------------------------
+ finished 3500 steps in 376.76 s  (107.644 ms/step, 1.52e+07 particle-steps/s, 132.0 ns/particle-step/core)
+ average Poisson iterations per step: 7.9
+
+timer                         min [s]      avg [s]      max [s]  % total
+-----------------------------------------------------------------------
+deposit                       48.8057      48.9457      49.0856    12.9%
+field solve                  155.7952     155.8222     155.8491    41.0%
+inject+migrate                40.6159      41.6980      42.7801    11.3%
+objects                        1.3289       2.7654       4.2018     1.1%
+output                         4.6171       4.6522       4.6874     1.2%
+push                         112.7382     115.1961     117.6539    31.0%
+setup                          2.8680       2.9163       2.9647     0.8%
+sort                           7.5167       7.6521       7.7875     2.0%
+-----------------------------------------------------------------------
+exit 0 after 381 s

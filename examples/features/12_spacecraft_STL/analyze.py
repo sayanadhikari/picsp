@@ -12,7 +12,8 @@ def analyze(d):
     r = Run(out(d))
     from picsp_post.render3d import render_scene
     p = render_scene(r, -1, None, surface_scalars="J_net", slice_field="n_O+", slice_normal="z",
-                     slice_origin=(0.04, 0, -0.03), window=(1800, 1100), zoom=2.0, show_box=not style.PAPER,
+                     slice_origin=(0.04, 0, -0.03), window=(1800, 1100), zoom=2.2 if style.PAPER else 1.4,
+                     slice_bounds=(-0.85, 1.15, -0.65, 0.65, -1.0, 1.0), show_box=not style.PAPER,
                      title="3U CubeSat: net surface current density and O+ density (z = -3 cm)")
     p.camera.azimuth = -35
     p.camera.elevation = 10

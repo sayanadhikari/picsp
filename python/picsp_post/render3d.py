@@ -27,8 +27,9 @@ def render_scene(run: Run, index: int = -1, out: str | None = None, surface_scal
                  iso_field: str | None = None, iso_values=None, particles: bool = False, particle_species=None,
                  window=(1600, 1000), camera: str = "iso", zoom: float = 1.0, clim=None, slice_clim=None,
                  show_box: bool = True, title: str | None = None, plotter=None, dark: bool = True,
-                 interactive: bool = False):
+                 interactive: bool = False, slice_bounds=None):
     """Render one output step. Returns the pyvista Plotter (screenshot saved if `out`).
+    `slice_bounds` crops the slice plane to a box, to frame a region of a large domain.
     Rendering is off-screen unless `interactive=True` (then call ``.show()`` on the result)."""
     pv = _pv()
     own = plotter is None
@@ -80,6 +81,8 @@ def render_scene(run: Run, index: int = -1, out: str | None = None, surface_scal
     # ---- field slice
     if grid is not None and slice_field and slice_field in grid.point_data:
         sl = grid.slice(normal=slice_normal, origin=slice_origin or grid.center)
+        if slice_bounds is not None:     # (xmin, xmax, ymin, ymax, zmin, zmax): crop the plane
+            sl = sl.clip_box(list(slice_bounds), invert=False)
         name = slice_field
         vals = np.asarray(sl.point_data[name])
         if vals.ndim == 2:
