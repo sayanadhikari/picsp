@@ -24,10 +24,30 @@ def analyze(d):
     plots.plot_slice(r, "n_electron", "z", 0.03, -1, ax=axs[0, 1], title="electron density, z = 3 cm")
     plots.plot_slice(r, "phi", "y", 0.0, -1, ax=axs[1, 0], streamlines=True, title="potential, y = 0 (side view)")
     plots.plot_slice(r, "n_O+", "y", 0.0, -1, ax=axs[1, 1], title="O+ density, y = 0 (side view, flow along +x)")
+    for a, c in ((axs[0, 0], "white"), (axs[0, 1], "white"), (axs[1, 0], "0.15"), (axs[1, 1], "white")):
+        a.annotate("", xy=(0.24, 0.90), xytext=(0.06, 0.90), xycoords="axes fraction",   # O+ flow
+                   arrowprops=dict(arrowstyle="-|>", color=c, lw=1.4))
+        a.text(0.06, 0.82, "O$^+$ flow", transform=a.transAxes, color=c, fontsize=9)
     fig.tight_layout()
     save(fig, d, "12_cubesat_slices.png")
     h = r.history()
     print(f"spacecraft {h['V_spacecraft'][-50:].mean():.3f} V, probe {h['V_probe'][-50:].mean():.3f} V")
+    # charging history of the spacecraft and the isolated probe
+    fig, a = plt.subplots(figsize=(7.2, 4.4))
+    t = np.asarray(h["time"]) * 1e6
+    a.plot(t, h["V_spacecraft"], color=style.series_color(0), label="spacecraft")
+    a.plot(t, h["V_probe"], color=style.series_color(1), label="probe")
+    half = t >= t[-1] / 2
+    for k, key in enumerate(("V_spacecraft", "V_probe")):
+        a.axhline(np.mean(np.asarray(h[key])[half]), color=style.series_color(k), ls="--", lw=0.8)
+    a.axvspan(t[-1] / 2, t[-1], color="0.92", zorder=0)
+    a.set_xlabel("time [µs]")
+    a.set_ylabel("potential [V]")
+    a.set_xlim(0, t[-1])
+    a.legend(loc="upper right")
+    a.set_title("charging of the spacecraft and the probe")
+    fig.tight_layout()
+    save(fig, d, "12_cubesat_charging.png")
     if ANIMATE:
         w = gif_writer(media("12_cubesat_wake.gif"), fps=6)
         for i in range(len(r.series("fields"))):
